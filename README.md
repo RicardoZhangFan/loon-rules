@@ -26,7 +26,7 @@ loon-rules/
 
 ## 立即在 Loon 中使用
 
-确保你的 Loon 配置中已经存在名为 `日本策略` 的策略组，然后把下面这一行放到 `[Remote Rule]` 段：
+确保你的 Loon 配置中已经存在对应的策略组（例如 `日本策略`、`美国策略`；WeChat 使用 `DIRECT`），然后把下面几行放到 `[Remote Rule]` 段：
 
 ```ini
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/Pixiv.lsr, policy=日本策略, tag=Pixiv, enabled=true

@@ -157,6 +157,8 @@ DOMAIN,dns.weixin.qq.com.cn,DIRECT
 DOMAIN,aedns.weixin.qq.com,DIRECT
 ```
 
+截至 2026-11-30，更新这两个插件后，上述 REJECT 规则仍然存在；因此这 4 条本地覆盖不能直接删除。
+
 如果你不使用这两个插件，可以停用它们并删掉这 4 条本地规则；只要远程 `WeChat.lsr` 还在，微信主链路仍然直连。
 
 ## `.lsr` 文件怎么写

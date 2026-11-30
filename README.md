@@ -1,6 +1,6 @@
 # loon-rules
 
-个人维护的 Loon 远程分流规则，目前包含 Pixiv 和 Meta Muse，并为以后加入 OpenAI、Claude、Gemini、Steam、PlayStation、Xbox、Nintendo、YouTube、Netflix 和 Spotify 等服务预留统一结构。
+个人维护的 Loon 远程分流规则，目前包含 Pixiv、Meta Muse、Apple TV F1、Siri AI 和 WeChat（微信），并为以后加入 OpenAI、Claude、Gemini、Steam、PlayStation、Xbox、Nintendo、YouTube、Netflix 和 Spotify 等服务预留统一结构。
 
 ## 设计原则
 
@@ -15,8 +15,11 @@
 loon-rules/
 ├── README.md
 ├── Loon/
+│   ├── AppleTV-F1-US.lsr
 │   ├── MetaMuse.lsr
-│   └── Pixiv.lsr
+│   ├── Pixiv.lsr
+│   ├── SiriAI.lsr
+│   └── WeChat.lsr
 └── examples/
     └── loon-remote-rule.conf
 ```
@@ -28,6 +31,7 @@ loon-rules/
 ```ini
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/Pixiv.lsr, policy=日本策略, tag=Pixiv, enabled=true
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/MetaMuse.lsr, policy=美国策略, tag=MetaMuse, enabled=true
+https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/WeChat.lsr, policy=DIRECT, tag=WeChat, enabled=true
 ```
 
 如果你的策略组名称不同，只替换对应 `policy=` 后面的名称；不要修改 Raw URL。规则更新后，在 Loon 的远程规则面板手动更新，或等待 Loon 的更新机制执行。
@@ -109,6 +113,52 @@ Loon 规则不能保证：
 
 如果你在 Loon 中已经使用了全局美国策略，可以先只加上面的远程规则；如果使用自动分流，确认 `MetaMuse` 规则位于最终 `FINAL` 兜底之前，并且 `policy=美国策略` 的策略组确实存在。
 
+## WeChat 规则范围
+
+### 推荐的 Loon 配置
+
+在 `[Remote Rule]` 中加入：
+
+```ini
+https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/WeChat.lsr, policy=DIRECT, tag=WeChat, enabled=true
+```
+
+微信是国内服务，这里的 `policy` 必须是 `DIRECT`，不要指向美国或香港节点。如果主配置的 `FINAL` 是代理，微信文件上传 CDN 很容易超时。
+
+### 文件里包含的域名
+
+`Loon/WeChat.lsr` 按“最小充分集”覆盖当前确认会用到的主链路：
+
+- `weixin.qq.com`：核心长/短连接、`mp.weixin.qq.com`、`wetype.weixin.qq.com`，以及文件上传 CDN `cdn.weixin.qq.com` / `novac2c.cdn.weixin.qq.com`。
+- `wxs.qq.com`：微信媒体 CDN（`wximg.wxs.qq.com`、`wxa.wxs.qq.com`、`wxsmw.wxs.qq.com` 等）。
+- `qpic.cn`：公众号图片和文件资源（`mmbiz.qpic.cn`、`mpvideo.qpic.cn`）。
+- `weixinbridge.com`：微信 WebView/JS Bridge。
+- `servicewechat.com`：小程序服务端。
+- `wechat.com`、`wx.qq.com`：账号、安全和 Web 登录。
+- `tenpay.com`、`wechatpay.cn`：微信支付。
+- `weixin.qq.com.cn`：HTTPDNS 备用域。
+- `PROCESS-NAME,/Applications/WeChat.app/`：macOS 微信及其 Helper、小程序进程；iOS 会自动忽略进程规则。
+
+没有加入 `myqcloud.com`、`qlogo.cn`、`wxqcloud.qq.com`、`wxapp.tc.qq.com`、`wxgateway.com`、`weixin.com`。它们要么是共享的腾讯云域名，要么在当前 Loon DNS 缓存里没有出现；如果以后请求日志确认需要，再补。
+
+### 插件优先级与本地覆盖
+
+Loon 的规则优先级是“本地规则 > 插件 > 远程/订阅规则”。当前启用的两个插件会与远程直连规则冲突：
+
+- `Weixin_Official_Accounts_remove_ads.lpx`：`DOMAIN-SUFFIX, wxs.qq.com, REJECT`
+- `Block_HTTPDNS.lpx`：`DOMAIN, dns.weixin.qq.com, REJECT`、`DOMAIN, dns.weixin.qq.com.cn, REJECT`、`DOMAIN, aedns.weixin.qq.com, REJECT`
+
+远程规则压不过插件，所以主配置的 `[Rule]` 里要保留这 4 条本地放行：
+
+```ini
+DOMAIN-SUFFIX,wxs.qq.com,DIRECT
+DOMAIN,dns.weixin.qq.com,DIRECT
+DOMAIN,dns.weixin.qq.com.cn,DIRECT
+DOMAIN,aedns.weixin.qq.com,DIRECT
+```
+
+如果你不使用这两个插件，可以停用它们并删掉这 4 条本地规则；只要远程 `WeChat.lsr` 还在，微信主链路仍然直连。
+
 ## `.lsr` 文件怎么写
 
 远程规则文件使用 Loon 支持的规则类型，每行一条；不要在文件里写策略名：
@@ -158,6 +208,12 @@ Meta Muse Raw URL：
 
 ```text
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/MetaMuse.lsr
+```
+
+WeChat Raw URL：
+
+```text
+https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/WeChat.lsr
 ```
 
 也可以在 GitHub 文件页面点击 **Raw** 获取；Loon 使用 Raw 文本地址，不使用普通的 `github.com/.../blob/...` 页面地址。

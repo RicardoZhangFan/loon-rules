@@ -1,0 +1,32 @@
+# WeChat remote rule set for Loon
+#
+# This file contains match rules only. Assign it to a DIRECT policy in the
+# [Remote Rule] entry:
+#   ..., policy=DIRECT, tag=WeChat, enabled=true
+#
+# Scope: WeChat's core messaging/account endpoints, media and file CDN,
+# mini-program service, WeChat Pay, and the macOS client. Shared Tencent
+# Cloud domains such as myqcloud.com are intentionally excluded.
+
+# macOS client and all helpers/extensions under the app bundle.
+# iOS/tvOS ignore process rules.
+PROCESS-NAME,/Applications/WeChat.app/
+
+# Core messaging, account, web, and JS bridge.
+DOMAIN-SUFFIX,weixin.qq.com
+DOMAIN-SUFFIX,weixin.qq.com.cn
+DOMAIN-SUFFIX,wechat.com
+DOMAIN-SUFFIX,wx.qq.com
+DOMAIN-SUFFIX,weixinbridge.com
+
+# Mini-program service endpoints.
+DOMAIN-SUFFIX,servicewechat.com
+
+# Media, image, and file upload/download CDN.
+# cdn.weixin.qq.com (file upload) is covered by weixin.qq.com.
+DOMAIN-SUFFIX,wxs.qq.com
+DOMAIN-SUFFIX,qpic.cn
+
+# WeChat Pay.
+DOMAIN-SUFFIX,tenpay.com
+DOMAIN-SUFFIX,wechatpay.cn

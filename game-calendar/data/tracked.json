@@ -63,6 +63,18 @@
       "name": "PS Plus",
       "platform": "PS5",
       "monitor": "manual"
+    },
+    {
+      "id": "chatgpt-quota",
+      "name": "ChatGPT 额度重置",
+      "platform": "ChatGPT / Codex",
+      "monitor": "manual"
+    },
+    {
+      "id": "gemini-quota",
+      "name": "Gemini 额度重置",
+      "platform": "Gemini / Google AI",
+      "monitor": "manual"
     }
   ],
   "events": [

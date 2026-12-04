@@ -71,23 +71,20 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:codex-reset-20261202-tibo-next@ricardozhangfan.game-calendar
-DTSTAMP:20261203T005650Z
+DTSTAMP:20261204T005800Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
-SUMMARY:🤖 ChatGPT｜额度重置（Codex 预告截止日）
-DESCRIPTION:Tibo 于北京时间 12 月 2 日 12:44 确认前一轮已完
- 成，并预告次日 EOD 前再重置；按此前 PST 语境推算截
- 止日为北京时间 12 月 3 日（约 16:00 前），实际生效时
- 间尚未公布。此条为已公开预告的截止日期，不代表已
- 完成或精确时刻。原帖正文暂不可直读，多家公开记录
- 交叉核对：https://codex-reset.today/ \; https://crw.warpnav.com/his
- tory/ 。
-URL:https://x.com/thsottiaux/status/2127987172976529572
+SUMMARY:🤖 ChatGPT｜额度重置（Codex 已完成）
+DESCRIPTION:北京时间 2026-12-03 15:47，Tibo 发布本轮 Codex 重
+ 置完成确认。此为确认帖时间，实际执行时刻及各账户
+ 适用范围未单独公布。原帖正文无法直接读取；公开存
+ 档交叉核对：https://crw.warpnav.com/history/ 。
+URL:https://x.com/thsottiaux/status/2128395632465576043
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🤖 ChatGPT｜额度重置（Codex 预告截止日）
+DESCRIPTION:🤖 ChatGPT｜额度重置（Codex 已完成）
 TRIGGER;RELATED=START:PT0S
 END:VALARM
 END:VEVENT

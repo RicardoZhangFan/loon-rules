@@ -173,12 +173,12 @@
     {
       "id": "codex-reset-20261202-tibo-next",
       "game_id": "chatgpt-quota",
-      "title": "🤖 ChatGPT｜额度重置（Codex 预告截止日）",
+      "title": "🤖 ChatGPT｜额度重置（Codex 已完成）",
       "date": "2026-12-03",
       "type": "quota_reset",
-      "source_url": "https://x.com/thsottiaux/status/2127987172976529572",
-      "verified_at": "2026-12-03",
-      "description": "Tibo 于北京时间 12 月 2 日 12:44 确认前一轮已完成，并预告次日 EOD 前再重置；按此前 PST 语境推算截止日为北京时间 12 月 3 日（约 16:00 前），实际生效时间尚未公布。此条为已公开预告的截止日期，不代表已完成或精确时刻。原帖正文暂不可直读，多家公开记录交叉核对：https://codex-reset.today/ ; https://crw.warpnav.com/history/ 。",
+      "source_url": "https://x.com/thsottiaux/status/2128395632465576043",
+      "verified_at": "2026-12-04T00:58:00Z",
+      "description": "北京时间 2026-12-03 15:47，Tibo 发布本轮 Codex 重置完成确认。此为确认帖时间，实际执行时刻及各账户适用范围未单独公布。原帖正文无法直接读取；公开存档交叉核对：https://crw.warpnav.com/history/ 。",
       "reminder_days": [
         0
       ]

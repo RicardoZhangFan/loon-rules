@@ -75,6 +75,18 @@
       "name": "Gemini 额度重置",
       "platform": "Gemini / Google AI",
       "monitor": "manual"
+    },
+    {
+      "id": "poe2",
+      "name": "流放之路2",
+      "platform": "PC / PS5 / Xbox / Mac",
+      "monitor": "steam",
+      "steam_app_id": 2694490,
+      "source_url": "https://store.steampowered.com/app/2694490/",
+      "interests": [
+        "新赛季",
+        "重大版本"
+      ]
     }
   ],
   "events": [
@@ -179,6 +191,32 @@
       "source_url": "https://x.com/thsottiaux/status/2128395632465576043",
       "verified_at": "2026-12-04T00:58:00Z",
       "description": "北京时间 2026-12-03 15:47，Tibo 发布本轮 Codex 重置完成确认。此为确认帖时间，实际执行时刻及各账户适用范围未单独公布。原帖正文无法直接读取；公开存档交叉核对：https://crw.warpnav.com/history/ 。",
+      "reminder_days": [
+        0
+      ]
+    },
+    {
+      "id": "poe2-1-preload",
+      "game_id": "poe2",
+      "title": "🎮 POE2 国际服｜1.0 预下载开启",
+      "date": "2026-12-11",
+      "start_at": "2026-12-11T15:00:00+08:00",
+      "type": "preload",
+      "source_url": "https://store.steampowered.com/news/app/2694490/view/698783137904199598",
+      "description": "时间沿用此前查询结果，本次未独立复核。",
+      "reminder_days": [
+        0
+      ]
+    },
+    {
+      "id": "poe2-1-launch",
+      "game_id": "poe2",
+      "title": "🎮 POE2 国际服｜1.0 正式开服",
+      "date": "2026-12-12",
+      "start_at": "2026-12-12T03:00:00+08:00",
+      "type": "release",
+      "source_url": "https://store.steampowered.com/news/app/2694490/view/698783137904199598",
+      "description": "时间沿用此前查询结果，本次未独立复核。",
       "reminder_days": [
         0
       ]

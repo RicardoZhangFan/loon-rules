@@ -1,6 +1,6 @@
 # 游戏日历每周核查
 
-核查时间：2026-12-07 09:51 UTC
+核查时间：2026-12-11 00:47 UTC
 
 日期必须来自可靠官方公告；网页变化不会直接改写发售日。
 
@@ -11,6 +11,8 @@
 | 无限大 ANANTA | OK | https://store.steampowered.com/app/4814120/ANANTA/ |
 | 暗黑破坏神 IV | OK | https://news.blizzard.com/en-us/feed/diablo-4 |
 | 极限竞速：地平线 Forza Horizon 系列 | OK | https://forza.net/news |
+| 流放之路2 | OK | https://store.steampowered.com/api/appdetails?appids=2694490&cc=us&l=english |
+| 流放之路2 | OK | https://store.steampowered.com/app/2694490/ |
 
 ## 值得人工核实的变化
 

@@ -1,0 +1,36 @@
+# Apple Direct remote rule set for Loon
+#
+# Purpose: keep all core Apple ecosystem services DIRECT for lowest latency
+# and stability — including APNs push, Continuity / Handoff / Universal
+# Clipboard, iPhone Mirroring wake-up, iCloud sync, Apple ID, App Store,
+# Location / Maps base services, OCSP and system updates.
+#
+# IMPORTANT:
+# - Assign this remote rule to policy=DIRECT in Loon.
+# - Place this rule IMMEDIATELY BELOW Apple-Proxy.lsr in [Remote Rule].
+#
+# Last reviewed: 2026-12-21
+
+# APNs push, IDS auth, Continuity / Handoff / iPhone Mirroring wake-up
+DOMAIN-SUFFIX,push.apple.com
+DOMAIN-SUFFIX,ess.apple.com
+DOMAIN-SUFFIX,ls.apple.com
+DOMAIN-SUFFIX,wps.apple.com
+
+# iCloud / CloudKit / media assets
+DOMAIN-SUFFIX,icloud.com
+DOMAIN-SUFFIX,icloud.com.cn
+DOMAIN-SUFFIX,icloud-content.com
+DOMAIN-SUFFIX,apple-cloudkit.com
+DOMAIN-SUFFIX,me.com
+DOMAIN-SUFFIX,mzstatic.com
+
+# Core Apple domains (covers AppleAccount, AppStore, OCSP, updates, CDN)
+DOMAIN-SUFFIX,apple.com
+DOMAIN-SUFFIX,apple.com.cn
+DOMAIN-SUFFIX,aaplimg.com
+DOMAIN-SUFFIX,cdn-apple.com
+DOMAIN-SUFFIX,apple-dns.net
+
+# Apple official IPv4 space (catches direct-IP APNs / IDS connections)
+IP-CIDR,17.0.0.0/8,no-resolve

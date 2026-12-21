@@ -1,0 +1,57 @@
+# Apple Proxy remote rule set for Loon
+#
+# Purpose: route ONLY Apple services that require or benefit from an overseas
+# proxy (Apple Intelligence / Siri AI, iCloud Private Relay, Apple TV+,
+# Apple News, TestFlight).
+#
+# IMPORTANT:
+# - Assign this remote rule to an overseas policy (e.g. 美国时延优选) in Loon.
+# - Place this rule ABOVE Apple-Direct.lsr in [Remote Rule].
+# - Intentionally excludes push.apple.com, ess.apple.com, ls.apple.com,
+#   gateway.icloud.com and general icloud.com / apple.com so Continuity,
+#   Universal Clipboard, iPhone Mirroring and iCloud sync stay DIRECT.
+#
+# Last reviewed: 2026-12-21
+
+# Apple Intelligence / Siri AI
+DOMAIN-SUFFIX,guzzoni.apple.com
+DOMAIN-SUFFIX,smoot.apple.com
+DOMAIN-SUFFIX,siri.apple.com
+DOMAIN-SUFFIX,api-siri-prod.apple.com
+DOMAIN-SUFFIX,seed-siri-apple-com.v.aaplimg.com
+DOMAIN-SUFFIX,nlp.apple.com
+DOMAIN-SUFFIX,prod.dss.apple.com
+DOMAIN-SUFFIX,apple-relay.apple.com
+DOMAIN-SUFFIX,apple-native-relay.apple.com
+DOMAIN-SUFFIX,apple-relay.cloudflare.com
+DOMAIN-SUFFIX,apple-carry-relay.cloudflare.com
+DOMAIN-SUFFIX,apple-relay.fastly-edge.com
+DOMAIN-SUFFIX,apple-relay.akamaized.net
+
+# iCloud Private Relay
+DOMAIN-SUFFIX,mask.icloud.com
+DOMAIN-SUFFIX,mask-h2.icloud.com
+DOMAIN-SUFFIX,mask-api.icloud.com
+DOMAIN-SUFFIX,mask-boot.icloud.com
+DOMAIN-SUFFIX,mask-canary.icloud.com
+DOMAIN-SUFFIX,mask.apple-dns.net
+DOMAIN-SUFFIX,mask-t.apple-dns.net
+DOMAIN-SUFFIX,mask-api.fe.apple-dns.net
+DOMAIN-SUFFIX,mask-api.fe2.apple-dns.net
+
+# Apple TV+ / F1 live streaming
+DOMAIN-SUFFIX,tv.apple.com
+DOMAIN,play-edge.itunes.apple.com
+DOMAIN,hls-amt.itunes.apple.com
+DOMAIN,uts-api.itunes.apple.com
+DOMAIN,np-edge.itunes.apple.com
+
+# Apple News
+DOMAIN-SUFFIX,apple.news
+DOMAIN-SUFFIX,news-edge.apple.com
+DOMAIN-SUFFIX,news-events.apple.com
+DOMAIN-SUFFIX,news-client.apple.com
+
+# TestFlight / Beta
+DOMAIN-SUFFIX,testflight.apple.com
+DOMAIN-SUFFIX,beta.apple.com

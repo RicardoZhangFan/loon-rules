@@ -1,6 +1,6 @@
 # loon-rules
 
-个人维护的 Loon 远程分流规则，目前包含 Pixiv、Meta Muse、Apple TV F1、Siri AI 和 WeChat（微信），并为以后加入 OpenAI、Claude、Gemini、Steam、PlayStation、Xbox、Nintendo、YouTube、Netflix 和 Spotify 等服务预留统一结构。
+个人维护的 Loon 远程分流规则，目前包含 Apple 双规则集（`Apple-Proxy` / `Apple-Direct`）、Pixiv、Meta Muse 和 WeChat（微信）（历史单服务规则 `AppleTV-F1-US.lsr` 与 `SiriAI.lsr` 保留兼容），并为以后加入其他服务预留统一结构。
 
 ## 设计原则
 
@@ -15,6 +15,8 @@
 loon-rules/
 ├── README.md
 ├── Loon/
+│   ├── Apple-Direct.lsr
+│   ├── Apple-Proxy.lsr
 │   ├── AppleTV-F1-US.lsr
 │   ├── MetaMuse.lsr
 │   ├── Pixiv.lsr
@@ -29,6 +31,8 @@ loon-rules/
 确保你的 Loon 配置中已经存在对应的策略组（例如 `日本策略`、`美国策略`；WeChat 使用 `DIRECT`），然后把下面几行放到 `[Remote Rule]` 段：
 
 ```ini
+https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/Apple-Proxy.lsr, policy=美国时延优选, tag=Apple 代理, enabled=true
+https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/Apple-Direct.lsr, policy=DIRECT, tag=Apple 直连, enabled=true
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/Pixiv.lsr, policy=日本策略, tag=Pixiv, enabled=true
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/MetaMuse.lsr, policy=美国策略, tag=MetaMuse, enabled=true
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/WeChat.lsr, policy=DIRECT, tag=WeChat, enabled=true

@@ -9,10 +9,11 @@
 # - Assign this remote rule to policy=DIRECT in Loon.
 # - Place this rule IMMEDIATELY BELOW Apple-Proxy.lsr in [Remote Rule].
 #
-# Last reviewed: 2026-12-21
+# Last reviewed: 2026-12-23
 
 # APNs push, IDS auth, Continuity / Handoff / iPhone Mirroring wake-up
 DOMAIN-SUFFIX,push.apple.com
+DOMAIN-SUFFIX,push-apple.com.akadns.net
 DOMAIN-SUFFIX,ess.apple.com
 DOMAIN-SUFFIX,ls.apple.com
 DOMAIN-SUFFIX,wps.apple.com

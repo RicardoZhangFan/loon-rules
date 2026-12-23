@@ -1,0 +1,28 @@
+# DiDi remote rule set for Loon
+#
+# This file contains match rules only. Assign it to a DIRECT policy in the
+# [Remote Rule] entry:
+#   ..., policy=DIRECT, tag=DiDi, enabled=true
+#
+# Scope: DiDi core ride-hailing APIs, Apollo feature toggles, push/messaging,
+# maps, static assets, and related mobility domains. Keeps DiDi BGP IPs
+# absent from GeoIP CN databases (e.g. api.didiglobal.com) on DIRECT so
+# real-time order sync and iOS Live Activities / Dynamic Island stay intact.
+#
+# Note: Avoid MitM on as.xiaojukeji.com (SSL Pinning). Keep plugins that
+# decrypt DiDi domains (e.g. DiDi_remove_ads, WexinMiniPrograms_Remove_ads,
+# XiaojukejiCharge_remove_ads) disabled.
+#
+# Last reviewed: 2026-12-23
+
+# Core API, Apollo toggles, messaging, payment, maps, and push
+DOMAIN-SUFFIX,xiaojukeji.com
+DOMAIN-SUFFIX,didiglobal.com
+DOMAIN-SUFFIX,didichuxing.com
+DOMAIN-SUFFIX,diditaxi.com.cn
+DOMAIN-SUFFIX,udache.com
+
+# Static assets and auxiliary mobility services
+DOMAIN-SUFFIX,didistatic.com
+DOMAIN-SUFFIX,didialift.com
+DOMAIN-SUFFIX,kuaidadi.com

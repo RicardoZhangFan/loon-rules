@@ -1,6 +1,6 @@
 # loon-rules
 
-个人维护的 Loon 远程分流规则，目前包含 Apple 双规则集（`Apple-Proxy` / `Apple-Direct`）、Pixiv、Meta Muse、WeChat（微信）和 DiDi（滴滴）（历史单服务规则 `AppleTV-F1-US.lsr` 与 `SiriAI.lsr` 保留兼容），并为以后加入其他服务预留统一结构。
+个人维护的 Loon 远程分流规则，目前包含 Apple 双规则集（`Apple-Proxy` / `Apple-Direct`）、`AI-Extra`（海外 AI 补全）、Pixiv、Meta Muse、WeChat（微信）和 DiDi（滴滴）（历史单服务规则 `AppleTV-F1-US.lsr` 与 `SiriAI.lsr` 保留兼容），并为以后加入其他服务预留统一结构。
 
 ## 设计原则
 
@@ -15,6 +15,7 @@
 loon-rules/
 ├── README.md
 ├── Loon/
+│   ├── AI-Extra.lsr
 │   ├── Apple-Direct.lsr
 │   ├── Apple-Proxy.lsr
 │   ├── AppleTV-F1-US.lsr
@@ -35,7 +36,8 @@ loon-rules/
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/Apple-Proxy.lsr, policy=美国时延优选, tag=Apple 代理, enabled=true
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/Apple-Direct.lsr, policy=DIRECT, tag=Apple 直连, enabled=true
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/Pixiv.lsr, policy=日本策略, tag=Pixiv, enabled=true
-https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/MetaMuse.lsr, policy=美国策略, tag=MetaMuse, enabled=true
+https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/MetaMuse.lsr, policy=AI策略, tag=MetaMuse, enabled=true
+https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/AI-Extra.lsr, policy=AI策略, tag=AI 补全, enabled=true
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/WeChat.lsr, policy=DIRECT, tag=WeChat, enabled=true
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/DiDi.lsr, policy=DIRECT, tag=DiDi, enabled=true
 ```
@@ -81,7 +83,8 @@ DOMAIN-SUFFIX,pixivsketch.net
 在 `[Remote Rule]` 中加入：
 
 ```ini
-https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/MetaMuse.lsr, policy=美国策略, tag=MetaMuse, enabled=true
+https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/MetaMuse.lsr, policy=AI策略, tag=MetaMuse, enabled=true
+https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/AI-Extra.lsr, policy=AI策略, tag=AI 补全, enabled=true
 ```
 
 `美国策略` 应该是一个固定、稳定的美国出口。注册、首次登录和前几次使用建议保持同一个美国出口，不要在美国、日本、香港之间来回切换。Loon 只能处理本机客户端到 Muse/Meta 的连接，不能改变账号的地区资格；Meta 官方当前仍说明 Muse 正在美国的 iOS、Android 和 `muse.ai` rollout。

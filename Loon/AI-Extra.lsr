@@ -1,0 +1,54 @@
+# Extra AI Services remote rule set for Loon
+#
+# Purpose: supplement kelee.one/Tool/Loon/Lsr/AI.lsr with major overseas AI
+# coding, agent, model, search, and multimodal services so they stay on the
+# sticky AI policy instead of falling through to FINAL or HK-routed GitHub rules.
+#
+# IMPORTANT:
+# - Assign this remote rule to policy=AI策略 in Loon.
+# - Place this rule ABOVE GitHub.lsr in [Remote Rule].
+#
+# Last reviewed: 2026-12-27
+
+# GitHub Copilot (prevents *.individual/business.githubcopilot.com from falling into GitHub.lsr -> HK)
+DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN,copilot-telemetry.githubusercontent.com
+
+# Google Cloud Code / Antigravity production endpoint (explicitly pinned to AI policy)
+DOMAIN,cloudcode-pa.googleapis.com
+
+# AI Coding & Agent IDEs / Platforms
+DOMAIN-SUFFIX,cursor.sh
+DOMAIN-SUFFIX,cursor.com
+DOMAIN-SUFFIX,cursor-cdn.com
+DOMAIN-SUFFIX,windsurf.com
+DOMAIN-SUFFIX,codeium.com
+DOMAIN-SUFFIX,augmentcode.com
+DOMAIN-SUFFIX,ampcode.com
+DOMAIN-SUFFIX,factory.ai
+DOMAIN-SUFFIX,manus.im
+DOMAIN-SUFFIX,manus.ai
+DOMAIN-SUFFIX,v0.dev
+DOMAIN-SUFFIX,lovable.dev
+DOMAIN-SUFFIX,replit.com
+DOMAIN-SUFFIX,bolt.new
+
+# Models, Inference, Multimodal & AI Search / MCP
+DOMAIN-SUFFIX,huggingface.co
+DOMAIN-SUFFIX,hf.co
+DOMAIN-SUFFIX,cohere.com
+DOMAIN-SUFFIX,cohere.ai
+DOMAIN-SUFFIX,replicate.com
+DOMAIN-SUFFIX,fal.ai
+DOMAIN-SUFFIX,fal.run
+DOMAIN-SUFFIX,elevenlabs.io
+DOMAIN-SUFFIX,suno.com
+DOMAIN-SUFFIX,suno.ai
+DOMAIN-SUFFIX,midjourney.com
+DOMAIN-SUFFIX,runwayml.com
+DOMAIN-SUFFIX,udio.com
+DOMAIN-SUFFIX,tavily.com
+DOMAIN-SUFFIX,exa.ai
+DOMAIN-SUFFIX,firecrawl.dev
+DOMAIN-SUFFIX,context7.com
+DOMAIN-SUFFIX,modelcontextprotocol.io

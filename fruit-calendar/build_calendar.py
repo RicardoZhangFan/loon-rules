@@ -34,7 +34,7 @@ for year in range(cfg["horizon"]["first_season_year"], cfg["horizon"]["last_seas
         while start <= end:
             groups.setdefault(start, []).append((name, detail))
             start += one
-lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Shanghai Fruit Calendar//ZH-CN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:上海时令水果", "X-WR-TIMEZONE:Asia/Shanghai", "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D"]
+lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Shanghai Fruit Calendar//ZH-CN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:🍓 上海时令水果", "X-WR-TIMEZONE:Asia/Shanghai", "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D"]
 stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 for day, items in sorted(groups.items()):
     key = day.strftime("%Y%m%d")

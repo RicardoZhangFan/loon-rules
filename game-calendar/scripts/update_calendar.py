@@ -44,38 +44,48 @@ def build_ics(cfg):
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Personal Game Calendar//ZH", "CALSCALE:GREGORIAN",
              "METHOD:PUBLISH", "X-WR-CALNAME:" + esc(cfg["calendar"]["name"]),
              "X-WR-TIMEZONE:Asia/Shanghai"]
-    for event in sorted(cfg["events"], key=lambda e: (e["date"], e["id"])):
-        if event["game_id"] not in games:  # prevent removed games from recurring
+    groups = {}
+    for event in cfg["events"]:
+        if event["game_id"] not in games:
             continue
         date = dt.date.fromisoformat(event["date"])
         if event.get("start_at"):
-            # A precisely scheduled broadcast; the UTC start displays in the viewer's local time.
             start = dt.datetime.fromisoformat(event["start_at"])
-            if start.tzinfo is None or start.utcoffset() is None:
-                raise ValueError("Timed events require a timezone offset: " + event["id"])
-            date_fields = ["DTSTART:" + start.astimezone(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")]
-        else:
-            end = date + dt.timedelta(days=1)
-            date_fields = ["DTSTART;VALUE=DATE:" + date.strftime("%Y%m%d"),
-                           "DTEND;VALUE=DATE:" + end.strftime("%Y%m%d")]
-        stable_uid = re.sub(r"[^a-z0-9_-]", "", event["id"].lower())
-        lines.extend(["BEGIN:VEVENT", "UID:" + stable_uid + "@ricardozhangfan.game-calendar",
-                      "DTSTAMP:" + now] + date_fields + [
-                      "SUMMARY:" + esc(event["title"]),
-                      "DESCRIPTION:" + esc(event.get("description") or ("平台：" + games[event["game_id"]]["platform"] + "\n来源：" + event.get("source_url", "")))])
-        if event.get("source_url"):
-            lines.append("URL:" + event["source_url"])
-        lines.extend(["STATUS:CONFIRMED", "TRANSP:TRANSPARENT"])
-        for days in event.get("reminder_days", cfg["calendar"]["reminder_days"]):
-            lines.extend(["BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc(event["title"]),
+            if start.utcoffset() is None:
+                raise ValueError("Timed events require timezone offset")
+            date = start.astimezone(dt.timezone(dt.timedelta(hours=8))).date()
+        groups.setdefault(date, []).append(event)
+    for date, events in sorted(groups.items()):
+        events.sort(key=lambda e: (e.get("start_at", ""), e["id"]))
+        title = "；".join(e["title"] for e in events)
+        details = []
+        reminders = set()
+        for e in events:
+            detail = e["title"]
+            if e.get("start_at"):
+                detail += "\n北京时间：" + dt.datetime.fromisoformat(e["start_at"]).astimezone(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
+            detail += "\n" + (e.get("description") or ("平台：" + games[e["game_id"]]["platform"]))
+            if e.get("source_url"):
+                detail += "\n来源：" + e["source_url"]
+            details.append(detail)
+            reminders.update(e.get("reminder_days", cfg["calendar"]["reminder_days"]))
+        key = date.strftime("%Y%m%d")
+        lines.extend(["BEGIN:VEVENT", "UID:daily-" + key + "@ricardozhangfan.game-calendar",
+                      "DTSTAMP:" + now, "DTSTART;VALUE=DATE:" + key,
+                      "DTEND;VALUE=DATE:" + (date + dt.timedelta(days=1)).strftime("%Y%m%d"),
+                      "SUMMARY:" + esc(title), "DESCRIPTION:" + esc("\n\n".join(details)),
+                      "STATUS:CONFIRMED", "TRANSP:TRANSPARENT"])
+        for days in sorted(reminders, reverse=True):
+            lines.extend(["BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc(title),
                           "TRIGGER;RELATED=START:" + ("PT0S" if days == 0 else "-P" + str(days) + "D"), "END:VALARM"])
         lines.append("END:VEVENT")
+    assert lines.count("BEGIN:VEVENT") == len(groups)
     lines.append("END:VCALENDAR")
     out = "\r\n".join(part for line in lines for part in folded(line)) + "\r\n"
     # Don't force re-commit if nothing materially changed: remove dynamic DTSTAMP
     if ICS.exists():
         previous = ICS.read_bytes().decode("utf-8")
-        cleaned = lambda s: re.sub(r"DTSTAMP:\\d{8}T\\d{6}Z", "DTSTAMP:TIMESTAMP", s)
+        cleaned = lambda s: re.sub(r"DTSTAMP:\d{8}T\d{6}Z", "DTSTAMP:TIMESTAMP", s)
         if cleaned(previous) == cleaned(out):
             return False
     ICS.write_bytes(out.encode("utf-8"))

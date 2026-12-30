@@ -1,6 +1,6 @@
 # loon-rules
 
-个人维护的 Loon 远程分流规则，目前包含 Apple 双规则集（`Apple-Proxy` / `Apple-Direct`）、`AI-Extra`（海外 AI 补全）、Pixiv、Meta Muse、WeChat（微信）和 DiDi（滴滴）（历史单服务规则 `AppleTV-F1-US.lsr` 与 `SiriAI.lsr` 保留兼容），并为以后加入其他服务预留统一结构。
+个人维护的 Loon 远程分流规则，目前包含 Apple 双规则集（`Apple-Proxy` / `Apple-Direct`）、`AI-Extra`（海外 AI 补全）、Pixiv、Meta Muse、WeChat（微信）、DiDi（滴滴）和 Oyunfor（土耳其点卡及本地支付网关）（历史单服务规则 `AppleTV-F1-US.lsr` 与 `SiriAI.lsr` 保留兼容），并为以后加入其他服务预留统一结构。
 
 ## 设计原则
 
@@ -21,6 +21,7 @@ loon-rules/
 │   ├── AppleTV-F1-US.lsr
 │   ├── DiDi.lsr
 │   ├── MetaMuse.lsr
+│   ├── Oyunfor.lsr
 │   ├── Pixiv.lsr
 │   ├── SiriAI.lsr
 │   └── WeChat.lsr
@@ -40,6 +41,7 @@ https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/MetaMuse.
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/AI-Extra.lsr, policy=AI策略, tag=AI 补全, enabled=true
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/WeChat.lsr, policy=DIRECT, tag=WeChat, enabled=true
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/DiDi.lsr, policy=DIRECT, tag=DiDi, enabled=true
+https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/Oyunfor.lsr, policy=DIRECT, tag=Oyunfor, enabled=true
 ```
 
 如果你的策略组名称不同，只替换对应 `policy=` 后面的名称；不要修改 Raw URL。规则更新后，在 Loon 的远程规则面板手动更新，或等待 Loon 的更新机制执行。
@@ -131,6 +133,7 @@ Loon 规则不能保证：
 ```ini
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/WeChat.lsr, policy=DIRECT, tag=WeChat, enabled=true
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/DiDi.lsr, policy=DIRECT, tag=DiDi, enabled=true
+https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/Oyunfor.lsr, policy=DIRECT, tag=Oyunfor, enabled=true
 ```
 
 微信是国内服务，这里的 `policy` 必须是 `DIRECT`，不要指向美国或香港节点。如果主配置的 `FINAL` 是代理，微信文件上传 CDN 很容易超时。
@@ -170,6 +173,25 @@ DOMAIN,aedns.weixin.qq.com,DIRECT
 截至 2026-11-30，更新这两个插件后，上述 REJECT 规则仍然存在；因此这 4 条本地覆盖不能直接删除。
 
 如果你不使用这两个插件，可以停用它们并删掉这 4 条本地规则；只要远程 `WeChat.lsr` 还在，微信主链路仍然直连。
+
+## Oyunfor 规则范围
+
+### 推荐的 Loon 配置
+
+在 `[Remote Rule]` 中加入：
+
+```ini
+https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/Oyunfor.lsr, policy=DIRECT, tag=Oyunfor, enabled=true
+```
+
+实测使用中国大陆发行的 Visa 卡在 Oyunfor 购买土耳其 Apple 礼品卡时，如果经过代理节点（尤其自动测速组）或开启 IPv6，会在 3DS 鉴权阶段被网关静默拦截；将 Oyunfor 及土耳其本地支付网关统一设为 `DIRECT`，配合 Loon 的 `ip-mode = v4-only`（关闭 IPv6）与无翻译/脚本注入插件的 Safari 浏览器，可保持家宽住宅 IP 与国内发卡行归属地一致。
+
+### 文件里包含的域名
+
+- `oyunfor.com`：Oyunfor 主站、API 及静态资源。
+- `paytr.com`、`iyzipay.com`、`iyzico.com`、`gpay.com.tr`：Oyunfor 结账常用的土耳其本地支付网关。
+
+没有纳入公共 CDN 或全局 3DS 中间件域名，避免影响其他海外站点支付。
 
 ## `.lsr` 文件怎么写
 
@@ -232,6 +254,12 @@ DiDi Raw URL：
 
 ```text
 https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/DiDi.lsr
+```
+
+Oyunfor Raw URL：
+
+```text
+https://raw.githubusercontent.com/RicardoZhangFan/loon-rules/main/Loon/Oyunfor.lsr
 ```
 
 也可以在 GitHub 文件页面点击 **Raw** 获取；Loon 使用 Raw 文本地址，不使用普通的 `github.com/.../blob/...` 页面地址。

@@ -1,0 +1,22 @@
+# Oyunfor remote rule set for Loon
+#
+# Purpose: keep Oyunfor and its Turkish payment gateways on a single consistent
+# outbound (recommended: policy=DIRECT with Loon's ip-mode=v4-only) so that
+# domestic bank 3D Secure (3DS) verification does not fail due to IP/country
+# mismatch or mid-checkout proxy switching.
+#
+# IMPORTANT:
+# - Assign this remote rule to policy=DIRECT in Loon.
+# - Use a clean browser without translation/script-injection extensions (e.g.
+#   Safari) during 3DS checkout; if disconnecting Loon, disable system IPv6.
+#
+# Last reviewed: 2026-12-30
+
+# Core Oyunfor site, API, and static assets
+DOMAIN-SUFFIX,oyunfor.com
+
+# Turkish payment gateways used during Oyunfor checkout
+DOMAIN-SUFFIX,paytr.com
+DOMAIN-SUFFIX,iyzipay.com
+DOMAIN-SUFFIX,iyzico.com
+DOMAIN-SUFFIX,gpay.com.tr
